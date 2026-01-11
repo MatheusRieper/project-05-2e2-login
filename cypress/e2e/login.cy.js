@@ -1,14 +1,14 @@
-describe('test login', () => {
+describe('test login', function () {
 
-  beforeEach(() => {
+  beforeEach(function () {
     cy.openSite()
     cy.url().should('include', '/practice-test-login/')
   })
 
   // -------------- Successfull Login -------------- 
-  describe('Positive scenario', () => {
+  describe('Positive scenario', function () {
 
-    it('should login with registered', () => {
+    it('should login with registered', function () {
 
       cy.login(
         Cypress.env('ADMIN_USER'),
@@ -28,36 +28,23 @@ describe('test login', () => {
     })
   })
 
-  const INVALID_USER = 'TEST'
-  const INVALID_PASS = 'PASS'
   // -------------- Invalid Login -------------- 
-  describe('Negative scenarios', () => {
+  describe('Negative scenarios', function () {
 
-    it('should not login invalid email', () => {
-
-      cy.login(
-        INVALID_USER,
-        Cypress.env('ADMIN_PASS')
-      )
-
-      cy.get('#error')
-        .should('be.visible')
-        .and('contain.text', 'Your username is invalid!')
-
-      cy.url().should('include', '/practice-test-login/')
+    beforeEach(function () {
+      cy.fixture('login').as('login')
     })
 
-    it('should not login invalid password', () => {
+    it('should not login invalid email', function () {
 
-      cy.login(
-        Cypress.env('ADMIN_USER'),
-        INVALID_PASS)
+      this.login.invalid.forEach((data) => {
 
-      cy.get('#error')
-        .should('be.visible')
-        .and('contain.text', 'Your password is invalid!')
+        cy.login(data.username, data.password)
 
-      cy.url().should('include', '/practice-test-login/')
+        cy.contains(data.message)
+
+        cy.reload()
+      })
     })
   })
 

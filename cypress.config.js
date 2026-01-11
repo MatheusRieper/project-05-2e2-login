@@ -11,5 +11,4 @@ module.exports = defineConfig({
     ADMIN_USER: 'student',
     ADMIN_PASS: 'Password123'
   }
-
 });

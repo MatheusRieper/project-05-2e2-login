@@ -33,15 +33,19 @@ Cypress.Commands.add('openSite', () => {
 
 Cypress.Commands.add('login', (username, password) => {
 
-    cy.get('input[type="text"]')
-        .should('be.visible')
-        .clear()
-        .type(username)
+    if (username) {
+        cy.get('input[type="text"]').clear().type(username)
+    }
+    else {
+        cy.get('input[type="text"]').clear()
+    }
 
-    cy.get('input[type="password"]')
-        .should('be.visible')
-        .clear()
-        .type(password)
+    if (password) {
+        cy.get('input[type="password"]').clear().type(password)
+    }
+    else {
+        cy.get('input[type="password"]').clear()
+    }
 
     cy.get('#submit')
         .should('be.visible')

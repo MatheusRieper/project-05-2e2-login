@@ -1,0 +1,28 @@
+{
+    "invalid": [
+        {
+            "scenario": "username invalid",
+            "username": "studentee",
+            "password": "Password123",
+            "message": "Your username is invalid!"
+        },
+        {
+            "scenario": "password invalid",
+            "username": "student",
+            "password": "Password12345",
+            "message": "Your password is invalid!"
+        },
+        {
+            "scenario": "empty email field",
+            "username": "",
+            "password": "Password123",
+            "message": "Your username is invalid!"
+        },
+        {
+            "scenario": "empty password field",
+            "username": "student",
+            "password": "",
+            "message": "Your password is invalid!"
+        }
+    ]
+}
